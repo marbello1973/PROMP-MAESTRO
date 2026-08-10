@@ -1,0 +1,208 @@
+   0.042564671s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint: stale: changed "/home/dmarbello/Downloads/proyecto/rust/crates/domain/src/lib.rs"
+   0.042576538s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint:           (vs) "/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_domain-4d706f9ec9b85b28/dep-lib-prompt_maestro_domain"
+   0.042580603s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 1786397870, nanos: 840123981 } < FileTime { seconds: 1786416924, nanos: 0 }
+   0.043042233s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_csv", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/csv/src/lib.rs", Edition2021) }
+   0.043057223s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.044123015s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_domain", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/domain/src/lib.rs", Edition2021) }
+   0.044133902s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_domain-4d706f9ec9b85b28/dep-lib-prompt_maestro_domain", reference_mtime: FileTime { seconds: 1786397870, nanos: 840123981 }, stale: "/home/dmarbello/Downloads/proyecto/rust/crates/domain/src/lib.rs", stale_mtime: FileTime { seconds: 1786416924, nanos: 0 } }))
+   0.046031817s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_csv", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/csv/src/lib.rs", Edition2021) }
+   0.046043076s  INFO prepare_target{force=false package_id=prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv) target="prompt_maestro_csv"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.046270005s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint: stale: changed "/home/dmarbello/Downloads/proyecto/rust/crates/domain/src/lib.rs"
+   0.046275372s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint:           (vs) "/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_domain-20d04c98b0ae1fc0/dep-test-lib-prompt_maestro_domain"
+   0.046279069s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 1786397870, nanos: 841124017 } < FileTime { seconds: 1786416924, nanos: 0 }
+   0.046302890s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_domain", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/domain/src/lib.rs", Edition2021) }
+   0.046310632s  INFO prepare_target{force=false package_id=prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain) target="prompt_maestro_domain"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_domain-20d04c98b0ae1fc0/dep-test-lib-prompt_maestro_domain", reference_mtime: FileTime { seconds: 1786397870, nanos: 841124017 }, stale: "/home/dmarbello/Downloads/proyecto/rust/crates/domain/src/lib.rs", stale_mtime: FileTime { seconds: 1786416924, nanos: 0 } }))
+   0.047181658s  INFO prepare_target{force=false package_id=prompt_maestro_ffi v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/ffi) target="prompt_maestro_ffi"}: cargo::core::compiler::fingerprint: fingerprint error for prompt_maestro_ffi v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/ffi)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_ffi", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/ffi/src/lib.rs", Edition2021) }
+   0.047192412s  INFO prepare_target{force=false package_id=prompt_maestro_ffi v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/ffi) target="prompt_maestro_ffi"}: cargo::core::compiler::fingerprint:     err: failed to read `/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_ffi-1b1ad0b245a02c4b/lib-prompt_maestro_ffi`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: cargo_util::paths::read_bytes
+   1: cargo_util::paths::read
+   2: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   3: cargo::core::compiler::fingerprint::prepare_target
+   4: cargo::core::compiler::compile
+   5: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   6: cargo::ops::cargo_compile::compile_ws
+   7: cargo::ops::cargo_compile::compile_with_exec
+   8: cargo::ops::cargo_compile::compile
+   9: cargo::commands::check::exec
+  10: <cargo::cli::Exec>::exec
+  11: cargo::main
+  12: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  13: std::rt::lang_start::<()>::{closure#0}
+  14: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/function.rs:287:21
+  15: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  16: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  17: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  18: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:175:24
+  19: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  20: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  21: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  22: std::rt::lang_start_internal
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:171:5
+  23: main
+  24: <unknown>
+  25: __libc_start_main
+  26: <unknown>
+   0.054329121s  INFO prepare_target{force=false package_id=prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory) target="prompt_maestro_inventory"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_inventory", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/inventory/src/lib.rs", Edition2021) }
+   0.054344242s  INFO prepare_target{force=false package_id=prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory) target="prompt_maestro_inventory"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.054531781s  INFO prepare_target{force=false package_id=prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders) target="prompt_maestro_orders"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_orders", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/orders/src/lib.rs", Edition2021) }
+   0.054541001s  INFO prepare_target{force=false package_id=prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders) target="prompt_maestro_orders"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.054757741s  INFO prepare_target{force=false package_id=prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage) target="prompt_maestro_storage"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_storage", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/storage/src/lib.rs", Edition2021) }
+   0.054767123s  INFO prepare_target{force=false package_id=prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage) target="prompt_maestro_storage"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.056223144s  INFO prepare_target{force=false package_id=prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync) target="prompt_maestro_sync"}: cargo::core::compiler::fingerprint: fingerprint error for prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_sync", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/sync/src/lib.rs", Edition2021) }
+   0.056235229s  INFO prepare_target{force=false package_id=prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync) target="prompt_maestro_sync"}: cargo::core::compiler::fingerprint:     err: failed to read `/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_sync-cfb73c241bb22ea6/lib-prompt_maestro_sync`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: cargo_util::paths::read_bytes
+   1: cargo_util::paths::read
+   2: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   3: cargo::core::compiler::fingerprint::prepare_target
+   4: cargo::core::compiler::compile
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/function.rs:287:21
+  16: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  17: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  18: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  19: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:175:24
+  20: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  21: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  22: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  23: std::rt::lang_start_internal
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:171:5
+  24: main
+  25: <unknown>
+  26: __libc_start_main
+  27: <unknown>
+   0.056549948s  INFO prepare_target{force=false package_id=prompt_maestro_ffi v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/ffi) target="prompt_maestro_ffi"}: cargo::core::compiler::fingerprint: fingerprint error for prompt_maestro_ffi v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/ffi)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_ffi", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/ffi/src/lib.rs", Edition2021) }
+   0.056559642s  INFO prepare_target{force=false package_id=prompt_maestro_ffi v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/ffi) target="prompt_maestro_ffi"}: cargo::core::compiler::fingerprint:     err: failed to read `/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_ffi-a6b609e459a67c8d/test-lib-prompt_maestro_ffi`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: cargo_util::paths::read_bytes
+   1: cargo_util::paths::read
+   2: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   3: cargo::core::compiler::fingerprint::prepare_target
+   4: cargo::core::compiler::compile
+   5: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   6: cargo::ops::cargo_compile::compile_ws
+   7: cargo::ops::cargo_compile::compile_with_exec
+   8: cargo::ops::cargo_compile::compile
+   9: cargo::commands::check::exec
+  10: <cargo::cli::Exec>::exec
+  11: cargo::main
+  12: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  13: std::rt::lang_start::<()>::{closure#0}
+  14: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/function.rs:287:21
+  15: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  16: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  17: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  18: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:175:24
+  19: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  20: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  21: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  22: std::rt::lang_start_internal
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:171:5
+  23: main
+  24: <unknown>
+  25: __libc_start_main
+  26: <unknown>
+   0.056909820s  INFO prepare_target{force=false package_id=prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory) target="prompt_maestro_inventory"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_inventory", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/inventory/src/lib.rs", Edition2021) }
+   0.056919863s  INFO prepare_target{force=false package_id=prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory) target="prompt_maestro_inventory"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.057119192s  INFO prepare_target{force=false package_id=prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders) target="prompt_maestro_orders"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_orders", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/orders/src/lib.rs", Edition2021) }
+   0.057128538s  INFO prepare_target{force=false package_id=prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders) target="prompt_maestro_orders"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.057334788s  INFO prepare_target{force=false package_id=prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage) target="prompt_maestro_storage"}: cargo::core::compiler::fingerprint: fingerprint dirty for prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_storage", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/storage/src/lib.rs", Edition2021) }
+   0.057343973s  INFO prepare_target{force=false package_id=prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage) target="prompt_maestro_storage"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(38) })
+   0.057561443s  INFO prepare_target{force=false package_id=prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync) target="prompt_maestro_sync"}: cargo::core::compiler::fingerprint: fingerprint error for prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("prompt_maestro_sync", ["lib"], "/home/dmarbello/Downloads/proyecto/rust/crates/sync/src/lib.rs", Edition2021) }
+   0.057570344s  INFO prepare_target{force=false package_id=prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync) target="prompt_maestro_sync"}: cargo::core::compiler::fingerprint:     err: failed to read `/home/dmarbello/Downloads/proyecto/rust/target/debug/.fingerprint/prompt_maestro_sync-5a63d7b8649d9831/test-lib-prompt_maestro_sync`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: cargo_util::paths::read_bytes
+   1: cargo_util::paths::read
+   2: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   3: cargo::core::compiler::fingerprint::prepare_target
+   4: cargo::core::compiler::compile
+   5: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   6: cargo::ops::cargo_compile::compile_ws
+   7: cargo::ops::cargo_compile::compile_with_exec
+   8: cargo::ops::cargo_compile::compile
+   9: cargo::commands::check::exec
+  10: <cargo::cli::Exec>::exec
+  11: cargo::main
+  12: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  13: std::rt::lang_start::<()>::{closure#0}
+  14: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/function.rs:287:21
+  15: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  16: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  17: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  18: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:175:24
+  19: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:581:40
+  20: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panicking.rs:544:19
+  21: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/panic.rs:359:14
+  22: std::rt::lang_start_internal
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/rt.rs:171:5
+  23: main
+  24: <unknown>
+  25: __libc_start_main
+  26: <unknown>
+    Checking prompt_maestro_domain v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/domain)
+    Checking prompt_maestro_inventory v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/inventory)
+    Checking prompt_maestro_csv v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/csv)
+    Checking prompt_maestro_orders v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/orders)
+    Checking prompt_maestro_storage v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/storage)
+    Checking prompt_maestro_sync v0.1.0 (/home/dmarbello/Downloads/proyecto/rust/crates/sync)
+error: could not compile `prompt_maestro_sync` (lib) due to 6 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `prompt_maestro_sync` (lib test) due to 6 previous errors

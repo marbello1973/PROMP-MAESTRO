@@ -1,0 +1,13 @@
+[package]
+name = "prompt_maestro_ffi"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+prompt_maestro_domain = { path = "../domain" }
+prompt_maestro_inventory = { path = "../inventory" }
+prompt_maestro_orders = { path = "../orders" }
+prompt_maestro_csv = { path = "../csv" }
+prompt_maestro_sync = { path = "../sync" }
+prompt_maestro_storage = { path = "../storage" }
+serde_json = { workspace = true }

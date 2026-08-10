@@ -1,0 +1,16 @@
+{
+  "name": "Prompt Maestro Local-First",
+  "short_name": "Prompt Maestro",
+  "description": "Catálogo, Inventario y Pedidos Local-First Offline",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23b91c1c'/><path d='M30 70 L50 30 L70 70 M38 55 L62 55' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

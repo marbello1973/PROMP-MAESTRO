@@ -1,0 +1,10 @@
+[package]
+name = "prompt_maestro_orders"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+prompt_maestro_domain = { path = "../domain" }
+serde = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }

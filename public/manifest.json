@@ -2,7 +2,7 @@
   "name": "Prompt Maestro Local-First",
   "short_name": "Prompt Maestro",
   "description": "Catálogo, Inventario y Pedidos Local-First Offline",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#b91c1c",

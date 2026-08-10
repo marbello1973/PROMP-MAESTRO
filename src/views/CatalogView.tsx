@@ -66,17 +66,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       />
 
       {/* Category Filter Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-1">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1">
         <button
           onClick={() => onSelectCategory(null)}
-          className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all shadow-sm ${
+          className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-sm ${
             selectedCategory === null
               ? 'bg-red-600 text-white shadow-red-900/30'
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
-          <Layers className="w-3.5 h-3.5" />
-          <span>Todos ({products.filter((p) => p.active).length})</span>
+          <Layers className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">Todos ({products.filter((p) => p.active).length})</span>
         </button>
 
         {categories.map((cat) => {
@@ -86,14 +86,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             <button
               key={cat.id}
               onClick={() => onSelectCategory(cat.id)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all shadow-sm ${
+              className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-sm ${
                 isSelected
                   ? 'bg-red-600 text-white shadow-red-900/30'
                   : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
               }`}
             >
-              <span>{cat.name}</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${isSelected ? 'bg-red-700 text-white' : 'bg-slate-100 text-slate-500'}`}>
+              <span className="truncate">{cat.name}</span>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-extrabold shrink-0 ${isSelected ? 'bg-red-700 text-white' : 'bg-slate-100 text-slate-500'}`}>
                 {count}
               </span>
             </button>

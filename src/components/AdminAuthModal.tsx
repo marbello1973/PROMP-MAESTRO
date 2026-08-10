@@ -69,7 +69,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({ isOpen, onClose,
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoFocus
-                className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl bg-slate-50 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 font-mono"
+                className="w-full pl-9 pr-4 py-2.5 text-base sm:text-sm rounded-xl bg-slate-50 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 font-mono"
               />
             </div>
           </div>

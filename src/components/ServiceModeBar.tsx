@@ -127,7 +127,7 @@ export const ServiceModeBar: React.FC<ServiceModeBarProps> = ({
             <select
               value={tableNumber}
               onChange={(e) => onChangeTableNumber(e.target.value)}
-              className="bg-white border border-slate-300 font-bold text-slate-900 py-1.5 px-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 shadow-sm"
+              className="bg-white border border-slate-300 font-bold text-slate-900 py-1.5 px-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 shadow-sm text-base sm:text-xs"
             >
               {tables.map((t) => (
                 <option key={t} value={t}>
@@ -188,7 +188,7 @@ export const ServiceModeBar: React.FC<ServiceModeBarProps> = ({
                 placeholder="Dirección completa de entrega (Ej: Calle 45 #12-34 Apto 302)"
                 value={deliveryAddress}
                 onChange={(e) => onChangeDeliveryAddress(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
+                className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-base sm:text-xs font-medium focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
           )}

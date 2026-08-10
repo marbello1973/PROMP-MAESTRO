@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@layer base {
+  /* Prevent iOS and Android browser auto-zoom when input/select/textarea gains focus on mobile */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  @media (min-width: 640px) {
+    input, select, textarea {
+      font-size: 0.875rem !important; /* 14px on desktop / tablet */
+    }
+  }
+}

@@ -82,12 +82,12 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ orders, onRefreshOrders 
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex flex-wrap items-center gap-1.5 pt-1">
           {statuses.map((s) => (
             <button
               key={s.id}
               onClick={() => setSelectedStatus(s.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 selectedStatus === s.id
                   ? 'bg-slate-900 text-white shadow-md'
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'

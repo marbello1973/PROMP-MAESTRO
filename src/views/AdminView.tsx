@@ -179,11 +179,11 @@ export const AdminView: React.FC<AdminViewProps> = ({
     <div className="space-y-6 pb-20">
       
       {/* Header & Sub-tab navigation */}
-      <div className="bg-slate-900 text-white p-5 rounded-3xl shadow-xl space-y-4">
+      <div className="bg-slate-900 text-white p-4 sm:p-5 rounded-3xl shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-6 h-6 text-amber-400" />
+              <ShieldCheck className="w-6 h-6 text-amber-400 shrink-0" />
               <h2 className="text-xl font-bold font-serif">Panel Administrativo Local</h2>
             </div>
             <p className="text-xs text-slate-400 mt-1">
@@ -191,19 +191,19 @@ export const AdminView: React.FC<AdminViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={exportAllEntitiesToCsv}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all border border-slate-700"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all border border-slate-700 shadow-sm"
             >
-              <Download className="w-3.5 h-3.5 text-amber-400" />
+              <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
               <span>Exportar Todo (CSV)</span>
             </button>
           </div>
         </div>
 
         {/* Sub-tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-slate-800 scrollbar-none">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 pt-3 border-t border-slate-800 w-full">
           {[
             { id: 'products', label: 'Productos', icon: Package },
             { id: 'categories', label: 'Categorías', icon: Layers },
@@ -219,14 +219,14 @@ export const AdminView: React.FC<AdminViewProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as AdminSubTab)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                className={`w-full flex items-center justify-start sm:justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[42px] ${
                   isActive
-                    ? 'bg-red-600 text-white shadow-md shadow-red-900/30'
-                    : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                    ? 'bg-red-600 text-white shadow-md shadow-red-900/30 ring-2 ring-red-400/30'
+                    : 'bg-slate-800/90 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-amber-400'}`} />
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
@@ -243,14 +243,15 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 setEditingProduct({ active: true, stock: 10, min_stock: 5, price: 20000, cost: 10000 });
                 setIsProductModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md transition-all shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Nuevo Producto</span>
             </button>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          {/* Desktop Table View */}
+          <div className="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
@@ -322,6 +323,82 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </table>
             </div>
           </div>
+
+          {/* Mobile Cards View */}
+          <div className="md:hidden space-y-3">
+            {products.map((p) => {
+              const catName = categories.find((c) => c.id === p.category_id)?.name || 'General';
+              const isLow = p.stock <= p.min_stock;
+              return (
+                <div key={p.id} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                          {p.sku}
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            p.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'
+                          }`}
+                        >
+                          {p.active ? 'Activo' : 'Inactivo'}
+                        </span>
+                      </div>
+                      <h4 className="font-bold text-slate-900 text-sm leading-snug">{p.name}</h4>
+                    </div>
+
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        onClick={() => {
+                          setEditingProduct(p);
+                          setIsProductModalOpen(true);
+                        }}
+                        className="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDeleteProd(p.id)}
+                        className="p-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-100">
+                    <div>
+                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Categoría</span>
+                      <span className="font-semibold text-slate-700">{catName}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Stock Dispon.</span>
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded-full font-bold text-[11px] ${
+                          p.stock <= 0
+                            ? 'bg-rose-100 text-rose-800'
+                            : isLow
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-emerald-100 text-emerald-800'
+                        }`}
+                      >
+                        {p.stock} u.
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Precio Venta</span>
+                      <span className="font-black text-slate-900 text-sm">{formatCOP(p.price)}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Costo Unit.</span>
+                      <span className="font-medium text-slate-600">{formatCOP(p.cost)}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -373,7 +450,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
       {/* SUB-TAB 3: INVENTORY MOVEMENTS LEDGER */}
       {activeTab === 'inventory' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-bold text-slate-900 text-base">Libro de Movimientos de Inventario</h3>
               <p className="text-xs text-slate-500">
@@ -386,14 +463,15 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 if (products.length > 0) setSelectedProdForMov(products[0].id);
                 setIsMovementModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md transition-all"
+              className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md transition-all shrink-0 w-full sm:w-auto"
             >
               <Plus className="w-4 h-4" />
               <span>Registrar Movimiento</span>
             </button>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          {/* Desktop Table View */}
+          <div className="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
@@ -437,6 +515,55 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </table>
             </div>
           </div>
+
+          {/* Mobile Cards View */}
+          <div className="md:hidden space-y-3">
+            {movements.map((m) => (
+              <div key={m.id} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
+                      m.movement_type === 'PURCHASE' || m.movement_type === 'INITIAL' || m.movement_type === 'RETURN'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : m.movement_type === 'SALE'
+                        ? 'bg-blue-100 text-blue-800'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {m.movement_type}
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-400 font-medium">
+                    {m.created_at.substring(0, 16).replace('T', ' ')}
+                  </span>
+                </div>
+
+                <div>
+                  <h4 className="font-bold text-slate-900 text-sm">{m.product_name}</h4>
+                  <p className="text-xs text-slate-500 mt-0.5">{m.reference || 'Sin observación'}</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                  <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Cantidad</span>
+                    <span className="font-bold text-slate-900 text-xs">{m.quantity} unidades</span>
+                  </div>
+                  <div className="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Stock Anterior &rarr; Nuevo</span>
+                    <span className="font-mono font-bold text-slate-900 text-xs">
+                      {m.previous_stock} &rarr; <span className="text-red-600">{m.new_stock}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                  <span className="text-slate-400 font-bold uppercase">Device ID:</span>
+                  <span className="font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-bold truncate max-w-[200px]">
+                    {m.device_id || 'LOCAL-DEVICE'}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -444,7 +571,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
       {activeTab === 'orders' && (
         <div className="space-y-4">
           <h3 className="font-bold text-slate-900 text-base">Gestión de Pedidos Registrados ({orders.length})</h3>
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
@@ -489,6 +618,58 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Mobile Cards View */}
+          <div className="md:hidden space-y-3">
+            {orders.map((o) => (
+              <div key={o.id} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-slate-900 text-xs">
+                      #{o.id.substring(0, 8)}
+                    </span>
+                    <span className="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono">
+                      {o.created_at.substring(0, 10)}
+                    </span>
+                  </div>
+
+                  <span className="bg-amber-100 text-amber-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200">
+                    {o.status}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Cliente</span>
+                    <span className="font-semibold text-slate-800">{o.customer_name || 'Anónimo'}</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-slate-400 block uppercase font-bold">Servicio</span>
+                    {o.service_type === 'DINE_IN' && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800 inline-block">
+                        🏬 {o.table_number || 'En Sitio'}
+                      </span>
+                    )}
+                    {o.service_type === 'DELIVERY' && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 inline-block">
+                        🛵 Domicilio
+                      </span>
+                    )}
+                    {o.service_type === 'TAKEAWAY' && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 inline-block">
+                        🛍️ Para Llevar
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs text-slate-400 uppercase font-bold">Total del Pedido:</span>
+                  <span className="font-black text-slate-900 text-base">{formatCOP(o.total)}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -682,38 +863,63 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
       {/* PRODUCT FORM MODAL */}
       {isProductModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <h3 className="font-bold text-slate-900 text-base">
-              {editingProduct?.id ? 'Editar Producto' : 'Nuevo Producto'}
-            </h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 my-auto max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="font-bold text-slate-900 text-base">
+                {editingProduct?.id ? 'Editar Producto' : 'Nuevo Producto'}
+              </h3>
+              <button
+                onClick={() => setIsProductModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 font-bold p-1 rounded-lg text-sm"
+              >
+                ✕
+              </button>
+            </div>
 
             <form onSubmit={handleSaveProductSubmit} className="space-y-3 text-xs">
-              <div>
-                <label className="font-bold text-slate-700 block mb-1">SKU</label>
-                <input
-                  type="text"
-                  required
-                  value={editingProduct?.sku || ''}
-                  onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono"
-                  placeholder="EMP-003"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">SKU</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingProduct?.sku || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, sku: e.target.value })}
+                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-base sm:text-xs"
+                    placeholder="EMP-003"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Categoría</label>
+                  <select
+                    value={editingProduct?.category_id || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, category_id: e.target.value })}
+                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs font-medium"
+                  >
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Nombre</label>
+                <label className="font-bold text-slate-700 block mb-1">Nombre del Producto</label>
                 <input
                   type="text"
                   required
                   value={editingProduct?.name || ''}
                   onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs font-semibold"
                   placeholder="Empanadas de Queso y Maíz"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Precio (COP)</label>
                   <input
@@ -721,7 +927,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     required
                     value={editingProduct?.price || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, price: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs font-bold"
                   />
                 </div>
                 <div>
@@ -730,12 +936,12 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     type="number"
                     value={editingProduct?.cost || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, cost: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label className="font-bold text-slate-700 block mb-1">Stock Actual</label>
                   <input
@@ -743,33 +949,18 @@ export const AdminView: React.FC<AdminViewProps> = ({
                     required
                     value={editingProduct?.stock ?? ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, stock: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs font-bold"
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Stock Mínimo Alerta</label>
+                  <label className="font-bold text-slate-700 block mb-1">Min Alerta Stock</label>
                   <input
                     type="number"
                     value={editingProduct?.min_stock ?? 5}
                     onChange={(e) => setEditingProduct({ ...editingProduct, min_stock: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                    className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label className="font-bold text-slate-700 block mb-1">Categoría</label>
-                <select
-                  value={editingProduct?.category_id || ''}
-                  onChange={(e) => setEditingProduct({ ...editingProduct, category_id: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
-                >
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               <div>
@@ -778,23 +969,23 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   type="text"
                   value={editingProduct?.image_path || ''}
                   onChange={(e) => setEditingProduct({ ...editingProduct, image_path: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs"
                 />
               </div>
 
-              <div className="flex items-center gap-2 pt-2">
+              <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setIsProductModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-slate-700"
+                  className="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 text-xs transition-all"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 font-bold text-white shadow-md"
+                  className="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 font-bold text-white shadow-md text-xs transition-all"
                 >
-                  Guardar
+                  Guardar Producto
                 </button>
               </div>
             </form>
@@ -804,8 +995,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
       {/* CATEGORY FORM MODAL */}
       {isCategoryModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 my-auto max-h-[85vh] overflow-y-auto">
             <h3 className="font-bold text-slate-900 text-base">
               {editingCategory?.id ? 'Editar Categoría' : 'Nueva Categoría'}
             </h3>
@@ -818,7 +1009,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   required
                   value={editingCategory?.name || ''}
                   onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs"
                 />
               </div>
 
@@ -828,7 +1019,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   rows={2}
                   value={editingCategory?.description || ''}
                   onChange={(e) => setEditingCategory({ ...editingCategory, description: e.target.value })}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs"
                 />
               </div>
 
@@ -854,17 +1045,33 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
       {/* INVENTORY MOVEMENT MODAL */}
       {isMovementModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <h3 className="font-bold text-slate-900 text-base">Registrar Movimiento de Inventario</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 my-auto max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h3 className="font-bold text-slate-900 text-base">Registrar Movimiento de Inventario</h3>
+              <button
+                onClick={() => setIsMovementModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 font-bold p-1 rounded-lg text-sm"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Device ID pill */}
+            <div className="bg-slate-900 text-slate-200 p-3 rounded-2xl flex items-center justify-between text-xs">
+              <span className="text-slate-400 font-semibold">Dispositivo Registrador:</span>
+              <span className="font-mono text-amber-300 font-bold text-[11px] truncate max-w-[180px]">
+                {deviceId}
+              </span>
+            </div>
 
             <form onSubmit={handleRecordMovementSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Producto</label>
+                <label className="font-bold text-slate-700 block mb-1">Producto Afectado</label>
                 <select
                   value={selectedProdForMov}
                   onChange={(e) => setSelectedProdForMov(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-base sm:text-xs"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -879,7 +1086,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 <select
                   value={movType}
                   onChange={(e) => setMovType(e.target.value as MovementType)}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-red-700"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-red-700 text-base sm:text-xs"
                 >
                   <option value="PURCHASE">COMPRA / ENTRADA (+)</option>
                   <option value="SALE">VENTA / SALIDA (-)</option>
@@ -890,40 +1097,40 @@ export const AdminView: React.FC<AdminViewProps> = ({
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Cantidad</label>
+                <label className="font-bold text-slate-700 block mb-1">Cantidad de Unidades</label>
                 <input
                   type="number"
                   required
                   min={1}
                   value={movQuantity}
                   onChange={(e) => setMovQuantity(Number(e.target.value))}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-sm"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-base sm:text-sm"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Referencia / Observación</label>
+                <label className="font-bold text-slate-700 block mb-1">Referencia / Factura / Nota</label>
                 <input
                   type="text"
                   required
                   value={movRef}
                   onChange={(e) => setMovRef(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300"
+                  className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-base sm:text-xs"
                   placeholder="Ej: Factura Proveedor #1092"
                 />
               </div>
 
-              <div className="flex items-center gap-2 pt-2">
+              <div className="flex items-center gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setIsMovementModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-slate-700"
+                  className="flex-1 py-3 rounded-xl bg-slate-100 font-bold text-slate-700 text-xs hover:bg-slate-200 transition-all"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 font-bold text-white shadow-md"
+                  className="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 font-bold text-white shadow-md text-xs transition-all"
                 >
                   Guardar Movimiento
                 </button>

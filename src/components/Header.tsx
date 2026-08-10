@@ -142,13 +142,13 @@ export const Header: React.FC<HeaderProps> = ({
         {currentTab === 'catalog' && (
           <div className="pb-3 md:hidden">
             <div className="relative">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 placeholder="Buscar productos en catálogo local..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-800 text-slate-100 placeholder-slate-400 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+                className="w-full pl-9 pr-4 py-2.5 text-base sm:text-sm rounded-xl bg-slate-800 text-slate-100 placeholder-slate-400 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
